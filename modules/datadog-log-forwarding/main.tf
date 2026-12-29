@@ -211,3 +211,8 @@ resource "aws_cloudwatch_log_subscription_filter" "dd_forwarder" {
 
   depends_on = [aws_lambda_permission.dd_forwarder_cloudwatch]
 }
+
+
+dd_scrubbing_rule = <<-EOT
+(?i)((?:\\?"(?:first_?name|last_?name|middle_?name|full_?name|customer_?name|borrower_?name|caller_?name|dob|date_?of_?birth|birth_?date|ssn|social_?security_?(?:number)?|phone|phone_?number|mobile_?number|callback_?number|customer_?number|ani|borrower_?id|borrower_?number|account_?number|bank_?account_?(?:number)?|routing_?number|address|address_?(?:line)?_?[123]|street|street_?address|city|zip|zip_?code|postal_?code)\\?"\s*:\s*\\?")|(?:\\?"Key\\?"\s*:\s*\\?"(?:first_?name|last_?name|middle_?name|full_?name|customer_?name|borrower_?name|caller_?name|dob|date_?of_?birth|birth_?date|ssn|social_?security_?(?:number)?|phone|phone_?number|mobile_?number|callback_?number|customer_?number|ani|borrower_?id|borrower_?number|account_?number|bank_?account_?(?:number)?|routing_?number|address|address_?(?:line)?_?[123]|street|street_?address|city|zip|zip_?code|postal_?code)\\?"\s*,\s*\\?"Value\\?"\s*:\s*\\?"))[^"\\]*|(?<![\w.-])\d{3}-\d{2}-\d{4}(?![\w.-])|(?<![\w.+-])\d{9}(?![\w.-])|\+1\d{10}(?!\d)|(?<![\w.-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?![\w.-])|(?<![\w/])(?:0[1-9]|1[0-2])/(?:0[1-9]|[12]\d|3[01])/(?:19|20)\d{2}(?![\w/])
+EOT
