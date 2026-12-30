@@ -216,3 +216,15 @@ resource "aws_cloudwatch_log_subscription_filter" "dd_forwarder" {
 dd_scrubbing_rule = <<-EOT
 (?i)((?:\\?"(?:first_?name|last_?name|middle_?name|full_?name|customer_?name|borrower_?name|caller_?name|dob|date_?of_?birth|birth_?date|ssn|social_?security_?(?:number)?|phone|phone_?number|mobile_?number|callback_?number|customer_?number|ani|borrower_?id|borrower_?number|account_?number|bank_?account_?(?:number)?|routing_?number|address|address_?(?:line)?_?[123]|street|street_?address|city|zip|zip_?code|postal_?code)\\?"\s*:\s*\\?")|(?:\\?"Key\\?"\s*:\s*\\?"(?:first_?name|last_?name|middle_?name|full_?name|customer_?name|borrower_?name|caller_?name|dob|date_?of_?birth|birth_?date|ssn|social_?security_?(?:number)?|phone|phone_?number|mobile_?number|callback_?number|customer_?number|ani|borrower_?id|borrower_?number|account_?number|bank_?account_?(?:number)?|routing_?number|address|address_?(?:line)?_?[123]|street|street_?address|city|zip|zip_?code|postal_?code)\\?"\s*,\s*\\?"Value\\?"\s*:\s*\\?"))[^"\\]*|(?<![\w.-])\d{3}-\d{2}-\d{4}(?![\w.-])|(?<![\w.+-])\d{9}(?![\w.-])|\+1\d{10}(?!\d)|(?<![\w.-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?![\w.-])|(?<![\w/])(?:0[1-9]|1[0-2])/(?:0[1-9]|[12]\d|3[01])/(?:19|20)\d{2}(?![\w/])
 EOT
+
+
+
+
+
+dd_scrubbing_rule = <<-EOT
+(?i)((?:\\?"(?:\w*?(?:borrow|loan|disburs|balance|amount|payment|ssn|social_?security|birth|dob|phone|mobile|email|routing|account_?(?:num|no)|bank|address|street|zip|postal)\w*|first_?name|last_?name|middle_?name|full_?name|customer_?name|caller_?name|city|ani|customer_?number|callback_?number)\\?"\s*:\s*\\?")|(?:\\?"Key\\?"\s*:\s*\\?"(?:\w*?(?:borrow|loan|disburs|balance|amount|payment|ssn|social_?security|birth|dob|phone|mobile|email|routing|account_?(?:num|no)|bank|address|street|zip|postal)\w*|first_?name|last_?name|middle_?name|full_?name|customer_?name|caller_?name|city|ani|customer_?number|callback_?number)\\?"\s*,\s*\\?"Value\\?"\s*:\s*\\?"))[^\"\\]*|(?<![\w.-])\d{3}-\d{2}-\d{4}(?![\w.-])|(?<![\w.+-])\d{9}(?![\w.-])|\+1\d{10}(?!\d)|(?<![\w.-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?![\w.-])|(?<![\w/])(?:0[1-9]|1[0-2])/(?:0[1-9]|[12]\d|3[01])/(?:19|20)\d{2}(?![\w/])|[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+|(?<![\w.])\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?![\w.])
+EOT
+
+dd_exclude_at_match = <<-EOT
+(?i)primary_borrower|student_loan_details|outstanding_principal_balance
+EOT
